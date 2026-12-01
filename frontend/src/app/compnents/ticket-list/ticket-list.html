@@ -1,0 +1,79 @@
+<div class="ticket-listing-wrrapper">
+  <div class="ticket-list-container">
+    <div class="ticket-list-title">
+      <h2>Ticket listing</h2>
+      <h3>Double Click for Action</h3>
+
+      <div class="ticket-filter-wrapper">
+        <select name="status" id="status" (change)="onStatusChange($event)">
+          <option value="">All Status</option>
+          <option value="open">Open Status</option>
+          <option value="in-progress">In-progress Status</option>
+          <option value="resolved">Resolved Status</option>
+        </select>
+        <select name="priority" id="priority" (change)="onPriorityChange($event)">
+          <option value="">All Priority</option>
+          <option value="low">Low Priority</option>
+          <option value="medium">Medium Priority</option>
+          <option value="high">High Priority</option>
+        </select>
+      </div>
+    </div>
+    <div class="ticket-list-wrapper">
+      @for (ticket of ticketList().slice().reverse(); track $index) {
+        <div (dblclick)="openAlertBox(ticket._id)" class="ticket-card">
+          <div
+            class="ticket-card-indicators"
+            [class.low]="ticket.priority === 'low'"
+            [class.medium]="ticket.priority === 'medium'"
+            [class.high]="ticket.priority === 'high'"
+          >
+            <span><i class="fa-solid fa-bars-progress"></i>{{ ticket.status.toUpperCase() }} </span>
+
+            <span>
+              <i class="fa-solid fa-circle-exclamation"></i>{{ ticket.priority.toUpperCase() }}
+            </span>
+          </div>
+          <div class="subject-wrapper">
+            <p class="subject"><i class="fa-solid fa-hashtag"></i> {{ ticket.subject }}</p>
+          </div>
+          <div class="ticket-message-wrapper">
+            <p class="ticket-message">{{ ticket.message }}</p>
+          </div>
+          <div class="ticket-owner-detail">
+            <h3><i class="fa-regular fa-circle-user"></i>{{ ticket.customerName }}</h3>
+            <p><i class="fa-regular fa-envelope"></i>{{ ticket.customerEmail }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+  @if (selectedTicket(); as ticket) {
+    <div class="overlay-div" (click)="closeSelectedTicket()"></div>
+  }
+  @if (selectedTicket(); as ticket) {
+    <div class="selectedTicket">
+      <app-edit-ticket />
+    </div>
+  }
+  @if (openAlert()) {
+    <div class="overlay-div" (click)="closeSelectedTicket()"></div>
+  }
+  @if (openAlert()) {
+    <div class="selectedTicket alert">
+      <h5>What would you like to do?</h5>
+      <div>
+        <button (click)="deleteConfirmed()" type="button" class="btn">Delete</button>
+        <button (click)="openEditComp()" type="button" class="btn">Edit</button>
+      </div>
+    </div>
+  }
+  @if (openDeleteConfirmation()) {
+    <div class="overlay-div" (click)="closeSelectedTicket()"></div>
+  }
+  @if (openDeleteConfirmation()) {
+    <div class="selectedTicket alert">
+      <h5>Deleting in progress</h5>
+    </div>
+  }
+</div>

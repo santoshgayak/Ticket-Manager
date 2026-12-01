@@ -1,0 +1,64 @@
+<form class="ticket-add-form" (submit)="submit($event)">
+  <div class="form-header">
+    <h1>Add Ticket</h1>
+    <p>Add a ticket details below</p>
+  </div>
+  @if (isSavedSuccessful()) {
+    <div class="success-message">
+      <h3>Submission Update</h3>
+      <p>Congratulations! The ticket has been updated successfully</p>
+    </div>
+  }
+  @if (showError()) {
+    <div class="success-message">
+      <h3>Submission Update</h3>
+      <p>Unfortunetely! The ticket has not been saved to the database.</p>
+    </div>
+  }
+  <div class="ticket-filter-wrapper">
+    <select id="status" [formField]="form.status">
+      <option value="open">Open</option>
+      <option value="in-progress">In-progress</option>
+      <option value="resolved">Resolved</option>
+    </select>
+    <select id="priority" [formField]="form.priority">
+      <option value="low">Low Priority</option>
+      <option value="medium">Medium Priority</option>
+      <option value="high">High Priority</option>
+    </select>
+  </div>
+  <div class="content">
+    <div class="ticket-card">
+      <div class="subject-wrapper">
+        <label for="subject">Subject</label>
+        <input id="subject" type="subject" [formField]="form.subject" />
+        @for (err of form.subject().errors(); track err.kind) {
+          <p class="error-message">{{ err.message }}</p>
+        }
+      </div>
+      <div class="ticket-message-wrapper">
+        <label for="message">Message</label>
+        <textarea type="message" [formField]="form.message"></textarea>
+        @for (err of form.message().errors(); track err.kind) {
+          <p class="error-message">{{ err.message }}</p>
+        }
+      </div>
+
+      <div class="ticket-owner-detail">
+        <label for="name">Name</label>
+        <input id="name" type="name" [formField]="form.customerName" />
+        @for (err of form.customerName().errors(); track err.kind) {
+          <p class="error-message">{{ err.message }}</p>
+        }
+      </div>
+      <div class="ticket-owner-detail">
+        <label for="email">email</label>
+        <input id="email" type="email" [formField]="form.customerEmail" />
+        @for (err of form.customerEmail().errors(); track err.kind) {
+          <p class="error-message">{{ err.message }}</p>
+        }
+      </div>
+    </div>
+  </div>
+  <button [disabled]="form().invalid()" type="submit" class="btn">Save</button>
+</form>

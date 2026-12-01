@@ -1,0 +1,16 @@
+<nav class="ticket-navbar">
+  <div class="navbar-logo">
+    <a routerLink="/dashboard">TicketDesk</a>
+  </div>
+
+  <div class="navbar-links">
+    <a routerLink="/ticket" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Tickets</a
+    >
+  </div>
+
+  <button class="add-ticket-btn" routerLink="/tickets/add">
+    <i class="fa-solid fa-plus"></i>
+    Add Ticket
+  </button>
+</nav>

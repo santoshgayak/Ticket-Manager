@@ -1,0 +1,55 @@
+.ticket-navbar {
+  width: 100% !important;
+  height: 70px;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-bottom: 2px solid #ddd6fe;
+  box-shadow: 0 4px 15px rgba(100, 51, 150, 0.1);
+
+  .navbar-logo {
+    a {
+      text-decoration: none;
+      color: #6844f7;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+  }
+
+  .navbar-links {
+    display: flex;
+    gap: 2rem;
+
+    a {
+      text-decoration: none;
+      color: #475569;
+      font-weight: 600;
+
+      &:hover {
+        color: #6844f7;
+      }
+      &.active {
+        color: #6844f7;
+        border-bottom: 1px solid #6844f7;
+      }
+    }
+  }
+
+  .add-ticket-btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+
+    background: #6844f7;
+    color: white;
+
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: #833af0;
+    }
+  }
+}
